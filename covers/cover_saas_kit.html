@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #0c1222 0%, #0a1628 40%, #111827 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Dot pattern */
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    z-index: 0;
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: rgba(16, 185, 129, 0.15);
+    top: -150px; left: -100px;
+  }
+  .orb-2 {
+    width: 350px; height: 350px;
+    background: rgba(59, 130, 246, 0.12);
+    bottom: -100px; right: -50px;
+  }
+  .orb-3 {
+    width: 250px; height: 250px;
+    background: rgba(99, 102, 241, 0.1);
+    top: 40%; left: 45%;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 60px 70px;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 24px;
+    padding: 8px 20px;
+    width: fit-content;
+  }
+  .badge span {
+    color: #6ee7b7;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    background: #34d399;
+    border-radius: 50%;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2px;
+  }
+  h1 .highlight {
+    background: linear-gradient(135deg, #34d399, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 460px;
+  }
+
+  .tech-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .pill-dot.next { background: #ffffff; }
+  .pill-dot.supa { background: #3ecf8e; }
+  .pill-dot.stripe { background: #635bff; }
+  .pill-dot.tail { background: #38bdf8; }
+  .pill-dot.ts { background: #3178c6; }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .price {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 800;
+  }
+  .price-label {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 16px;
+  }
+
+  /* Right side: code preview mockup */
+  .right {
+    flex: 0.9;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .code-window {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+  }
+
+  .code-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .dot-r { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; }
+  .dot-y { width: 12px; height: 12px; border-radius: 50%; background: #eab308; }
+  .dot-g { width: 12px; height: 12px; border-radius: 50%; background: #22c55e; }
+  .code-filename {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+    margin-left: 12px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  .code-body {
+    padding: 20px 22px;
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .code-line { display: flex; gap: 16px; }
+  .line-num {
+    color: rgba(255, 255, 255, 0.15);
+    min-width: 24px;
+    text-align: right;
+    user-select: none;
+  }
+  .kw { color: #c084fc; }
+  .fn { color: #60a5fa; }
+  .str { color: #34d399; }
+  .var { color: #e2e8f0; }
+  .cm { color: rgba(255,255,255,0.25); font-style: italic; }
+  .op { color: #94a3b8; }
+  .type { color: #f472b6; }
+
+  /* Feature cards below code */
+  .features {
+    display: flex;
+    gap: 12px;
+  }
+  .feature {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .feature-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .feature-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+    <div class="left">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        <span>SaaS Boilerplate</span>
+      </div>
+      <h1>The <span class="highlight">10x</span> SaaS<br>Launch Kit</h1>
+      <p class="subtitle">Production-ready Next.js 14 boilerplate with auth, payments, and dashboard — ship your SaaS in days, not months.</p>
+      
+      <div class="tech-pills">
+        <div class="pill"><div class="pill-dot next"></div>Next.js 14</div>
+        <div class="pill"><div class="pill-dot supa"></div>Supabase</div>
+        <div class="pill"><div class="pill-dot stripe"></div>Stripe</div>
+        <div class="pill"><div class="pill-dot tail"></div>Tailwind</div>
+        <div class="pill"><div class="pill-dot ts"></div>TypeScript</div>
+      </div>
+
+      <div class="price-row">
+        <div class="price">$149</div>
+        <div class="price-label">Starter License</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dot-r"></div>
+          <div class="dot-y"></div>
+          <div class="dot-g"></div>
+          <span class="code-filename">src/app/api/checkout/route.ts</span>
+        </div>
+        <div class="code-body">
+          <div class="code-line"><span class="line-num">1</span><span><span class="kw">import</span> <span class="var">{ getStripe }</span> <span class="kw">from</span> <span class="str">'@/lib/stripe'</span></span></div>
+          <div class="code-line"><span class="line-num">2</span><span><span class="kw">import</span> <span class="var">{ NextResponse }</span> <span class="kw">from</span> <span class="str">'next/server'</span></span></div>
+          <div class="code-line"><span class="line-num">3</span><span></span></div>
+          <div class="code-line"><span class="line-num">4</span><span><span class="kw">export async function</span> <span class="fn">POST</span><span class="op">(</span><span class="var">req</span><span class="op">:</span> <span class="type">Request</span><span class="op">)</span> <span class="op">{</span></span></div>
+          <div class="code-line"><span class="line-num">5</span><span>  <span class="kw">const</span> <span class="var">{ priceId }</span> <span class="op">=</span> <span class="kw">await</span> <span class="var">req</span><span class="op">.</span><span class="fn">json</span><span class="op">()</span></span></div>
+          <div class="code-line"><span class="line-num">6</span><span>  <span class="kw">const</span> <span class="var">session</span> <span class="op">=</span> <span class="kw">await</span> <span class="fn">getStripe</span><span class="op">().</span></span></div>
+          <div class="code-line"><span class="line-num">7</span><span>    <span class="var">checkout</span><span class="op">.</span><span class="var">sessions</span><span class="op">.</span><span class="fn">create</span><span class="op">({</span></span></div>
+          <div class="code-line"><span class="line-num">8</span><span>      <span class="var">mode</span><span class="op">:</span> <span class="str">'subscription'</span><span class="op">,</span></span></div>
+          <div class="code-line"><span class="line-num">9</span><span>      <span class="var">line_items</span><span class="op">:</span> <span class="op">[{</span> <span class="var">price</span><span class="op">:</span> <span class="var">priceId</span> <span class="op">}],</span></span></div>
+          <div class="code-line"><span class="line-num">10</span><span>    <span class="op">})</span></span></div>
+          <div class="code-line"><span class="line-num">11</span><span>  <span class="kw">return</span> <span class="fn">NextResponse</span><span class="op">.</span><span class="fn">json</span><span class="op">({</span> <span class="var">url</span> <span class="op">})</span></span></div>
+          <div class="code-line"><span class="line-num">12</span><span><span class="op">}</span></span></div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🔐</div>
+          <div class="feature-text">Auth</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💳</div>
+          <div class="feature-text">Payments</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <div class="feature-text">Dashboard</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🚀</div>
+          <div class="feature-text">Deploy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
